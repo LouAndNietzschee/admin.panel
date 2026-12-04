@@ -83,6 +83,9 @@ const Label = ({ htmlFor, children }: { htmlFor?: string; children: React.ReactN
    Özel ders sat
    ========================================================= */
 
+// Sayı kutuları: sadece rakam, baştaki sıfırlar silinir ("02" → "2")
+const onlyDigits = (v: string) => v.replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 4);
+
 export function SellDialog({
   members,
   coaches,
@@ -104,23 +107,24 @@ export function SellDialog({
   const first = active.find((t) => t.lessons === 10) ?? active[0];
 
   const [tplId, setTplId] = useState(first?.id ?? "custom");
-  const [lessons, setLessons] = useState(first?.lessons ?? 10);
+  const [lessons, setLessons] = useState(String(first?.lessons ?? 10));
   const [price, setPrice] = useState(first ? String(first.price) : "");
-  const [validity, setValidity] = useState(first?.validityDays ?? 90);
+  const [validity, setValidity] = useState(String(first?.validityDays ?? 90));
   const [minutes, setMinutes] = useState(first?.lessonMinutes ?? 60);
   const [paidNow, setPaidNow] = useState(true);
 
   const pick = (t: PtTemplate | null) => {
     setTplId(t?.id ?? "custom");
     if (t) {
-      setLessons(t.lessons);
+      setLessons(String(t.lessons));
       setPrice(String(t.price));
-      setValidity(t.validityDays);
+      setValidity(String(t.validityDays));
       setMinutes(t.lessonMinutes);
     }
   };
 
-  const perLesson = lessons > 0 && Number(price) > 0 ? Math.round(Number(price) / lessons) : 0;
+  const lessonCount = Number(lessons);
+  const perLesson = lessonCount > 0 && Number(price) > 0 ? Math.round(Number(price) / lessonCount) : 0;
 
   return (
     <Modal open onClose={onClose} title={tx("Özel ders sat")} description={tx("Ödemesi Aidatlar'a da işlenir.")}>
@@ -175,18 +179,18 @@ export function SellDialog({
         <div className="grid grid-cols-2 gap-4">
           <div>
             <Label htmlFor="sl_lessons">{tx("Ders sayısı")}</Label>
-            <input id="sl_lessons" name="lessons" type="number" min={1} max={100} value={lessons}
-              onChange={(e) => { setLessons(Number(e.target.value)); setTplId("custom"); }} required className={inputCls} />
+            <input id="sl_lessons" name="lessons" inputMode="numeric" value={lessons}
+              onChange={(e) => { setLessons(onlyDigits(e.target.value)); setTplId("custom"); }} required className={inputCls} />
           </div>
           <div>
             <Label htmlFor="sl_price">{tx("Toplam fiyat (₺)")}</Label>
             <input id="sl_price" name="price" inputMode="decimal" value={price}
-              onChange={(e) => { setPrice(e.target.value); setTplId("custom"); }} required placeholder="5500" className={inputCls} />
+              onChange={(e) => { setPrice(e.target.value.replace(/[^\d.,]/g, "").replace(/^0+(?=\d)/, "")); setTplId("custom"); }} required className={inputCls} />
           </div>
           <div>
             <Label htmlFor="sl_validity">{tx("Kullanım süresi (gün)")}</Label>
-            <input id="sl_validity" name="validity_days" type="number" min={1} max={730} value={validity}
-              onChange={(e) => { setValidity(Number(e.target.value)); setTplId("custom"); }} required className={inputCls} />
+            <input id="sl_validity" name="validity_days" inputMode="numeric" value={validity}
+              onChange={(e) => { setValidity(onlyDigits(e.target.value)); setTplId("custom"); }} required className={inputCls} />
           </div>
           <div>
             <Label htmlFor="sl_minutes">{tx("Ders süresi")}</Label>
@@ -260,14 +264,14 @@ export function ScheduleDialog({
 
   const [repeat, setRepeat] = useState(false);
   const [days, setDays] = useState<number[]>([]);
-  const [count, setCount] = useState(max);
+  const [count, setCount] = useState(String(max));
   const [duration, setDuration] = useState(pkg?.lessonMinutes ?? 60);
 
   const choose = (id: string) => {
     setSelected(id);
     const p = packages.find((x) => x.id === id);
     if (p) {
-      setCount(plannableOf(p));
+      setCount(String(plannableOf(p)));
       setDuration(p.lessonMinutes);
     }
   };
@@ -336,7 +340,7 @@ export function ScheduleDialog({
                 ))}
               </div>
               <div className="flex items-center gap-3 text-sm">
-                <input name="count" type="number" min={1} max={max} value={count} onChange={(e) => setCount(Number(e.target.value))} aria-label={tx("Ders sayısı")} className="h-10 w-20 rounded-lg border border-line bg-ink px-3 focus:border-[#55575c] focus:outline-none" />
+                <input name="count" inputMode="numeric" value={count} onChange={(e) => setCount(onlyDigits(e.target.value))} aria-label={tx("Ders sayısı")} className="h-10 w-20 rounded-lg border border-line bg-ink px-3 focus:border-[#55575c] focus:outline-none" />
                 <span className="text-ash">{tx("ders planlanacak (en fazla")} {max})</span>
               </div>
             </div>
