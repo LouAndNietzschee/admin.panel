@@ -18,13 +18,12 @@ export async function savePackage(_prev: ActionState, formData: FormData): Promi
   const name = String(formData.get("name") ?? "").trim();
   const price = Number(String(formData.get("price") ?? "").replace(/\./g, "").replace(",", "."));
   const days = Number(formData.get("duration_days") ?? 30);
-  const includesVideos = formData.get("includes_videos") === "on";
 
   if (name.length < 2) return { error: tx("Paket adını yaz.") };
   if (!Number.isFinite(price) || price < 0) return { error: tx("Geçerli bir fiyat gir.") };
   if (!Number.isInteger(days) || days < 1 || days > 730) return { error: tx("Süre 1 ile 730 gün arasında olmalı.") };
 
-  const row = { name, price_try: price, duration_days: days, includes_videos: includesVideos };
+  const row = { name, price_try: price, duration_days: days };
   const supabase = await createClient();
   const { error } = id
     ? await supabase.from("packages").update(row).eq("id", id)
