@@ -2,7 +2,7 @@
 
 import { useActionState, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { CirclePlay, Loader2, Package, Pencil, Plus, Users } from "lucide-react";
+import { Loader2, Package, Pencil, Plus, Users } from "lucide-react";
 import Modal, { inputCls, primaryBtn, secondaryBtn } from "@/components/modal";
 import { deletePackage, savePackage, setPackageActive, type ActionState } from "./actions";
 import { useT } from "@/lib/i18n/client";
@@ -202,10 +202,6 @@ function PackageCard({
           <Users size={16} className="text-ash" />
           {p.activeMembers ? tx("{0} aktif üye bu pakette", p.activeMembers) : tx("Şu an bu pakette aktif üye yok")}
         </li>
-        <li className={`flex items-center gap-2.5 ${p.videos ? "" : "text-ash"}`}>
-          <CirclePlay size={16} className={p.videos ? "text-blaze" : "text-ash"} />
-          {p.videos ? tx("Video kütüphanesi dahil") : tx("Video kütüphanesi dahil değil")}
-        </li>
       </ul>
 
       {canEdit && (
@@ -294,14 +290,6 @@ function PackageDialog({ pkg, onClose }: { pkg: PackageRow | null; onClose: () =
         ) : (
           <input type="hidden" name="duration_days" value={daysMode} />
         )}
-
-        <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line bg-ink/60 p-4">
-          <input type="checkbox" name="includes_videos" defaultChecked={pkg?.videos ?? false} className="mt-0.5 h-4 w-4 accent-[#ff6b1a]" />
-          <span>
-            <span className="block text-sm font-medium">{tx("Video kütüphanesi dahil")}</span>
-            <span className="mt-0.5 block text-xs text-ash">{tx("Bu paketteki üyeler ücretli eğitim videolarını izleyebilir.")}</span>
-          </span>
-        </label>
 
         {state?.error && (
           <p role="alert" className="rounded-lg border border-[#ff6b6b]/30 bg-[#ff6b6b]/10 px-3.5 py-2.5 text-sm">{state.error}</p>
