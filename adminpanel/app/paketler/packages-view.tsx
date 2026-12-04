@@ -271,7 +271,6 @@ function PackageDialog({ pkg, onClose }: { pkg: PackageRow | null; onClose: () =
               inputMode="decimal"
               defaultValue={pkg?.price}
               required
-              placeholder="1500"
               className={inputCls}
             />
           </div>
