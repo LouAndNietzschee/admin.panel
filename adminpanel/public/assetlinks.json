@@ -1,8 +1,15 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "tr.matwork.panel",
-        "sha256_cert_fingerprints": ["C9:CB:1E:80:47:F7:BA:CF:16:B5:D0:B6:C9:E2:1B:06:1B:5A:D9:75:D0:EB:8F:7E:A5:33:4D:38:AB:F5:7B:F5"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "tr.matwork.panel",
+      "sha256_cert_fingerprints": [
+        "5E:EF:80:F1:45:00:85:43:60:68:C1:81:7E:96:B2:7D:6D:4A:98:F0:3D:D4:6E:51:51:AC:73:DC:30:9C:C9:F8",
+        "C9:CB:1E:80:47:F7:BA:CF:16:B5:D0:B6:C9:E2:1B:06:1B:5A:D9:75:D0:EB:8F:7E:A5:33:4D:38:AB:F5:7B:F5"
+      ]
+    }
+  }
+]
